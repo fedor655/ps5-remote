@@ -1,0 +1,8 @@
+# relay (server/relay.py); the server runs Python 3.10
+aiohttp
+maxminddb
+# WebRTC (server/rtc.py). Pinned on purpose: rtc.py hooks into a few aiortc/aioice internals (see rtc.setup()).
+# aiortc 1.15 / aioice 0.10.2 are the last releases for Python 3.10. Without them the relay runs WebSocket-only.
+aiortc==1.15.0
+aioice==0.10.2
+av>=14,<18

@@ -1,0 +1,4 @@
+{
+  "base": "https://ps5.example.com:8443/",
+  "api_token": "<api_token from server/config.json>"
+}

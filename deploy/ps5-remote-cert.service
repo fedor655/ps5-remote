@@ -1,0 +1,5 @@
+[Unit]
+Description=Renew PS5 Remote TLS certificate
+[Service]
+Type=oneshot
+ExecStart=/opt/ps5-remote/venv/bin/certbot renew --cert-name ps5.example.com --quiet --deploy-hook "systemctl reload nginx"

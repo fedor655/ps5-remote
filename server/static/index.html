@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Cpath d='M20 44V20h14a8 8 0 0 1 0 16h-8' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>PS5 Remote</title>
+<link rel="stylesheet" href="static/style.css?v=8">
+</head>
+<body>
+<header id="bar">
+  <div class="status"><span id="dot" class="dot"></span><span id="stxt">Подключение…</span><span id="stats" class="muted"></span>
+    <span id="recChip" class="rec hidden" title="Трансляция записывается на компьютер владельца консоли">● Запись</span></div>
+  <div class="role">
+    <span id="roleChip" class="chip-role">…</span>
+    <button id="bWant" class="hidden">🙋 Хочу поиграть</button>
+    <button id="bGiveUp" class="hidden" title="Отдать управление следующему в очереди">🏁 Закончить игру</button>
+  </div>
+  <div class="tools">
+    <button id="bAdmin" class="hidden" title="Админка">👑 Админка <span id="adminBadge" class="badge hidden"></span></button>
+    <button id="bHelp" title="Как управлять">❔ Помощь</button>
+    <button id="bSound" title="Звук">🔇 Звук</button>
+    <button id="bMouse" title="Мышь управляет камерой (правый стик), ЛКМ = R2, ПКМ = L2">🖱 Мышь</button>
+    <button id="bTouch" title="Экранный геймпад">🎮 Экран</button>
+    <button id="bMode" class="hidden">🚶 Пешком · Ё</button>
+    <button id="bKeys" title="Раскладка клавиатуры">⌨ Раскладка</button>
+    <button id="bSettings" title="Качество и питание">⚙</button>
+    <button id="bFull" title="Во весь экран">⛶</button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="video" class="screen" width="1280" height="720"></canvas>
+  <video id="rtcVideo" class="screen hidden" playsinline autoplay muted disablepictureinpicture></video>
+  <audio id="rtcAudio" autoplay></audio>
+  <div id="overlay" class="overlay"><div id="otext">Подключение к серверу…</div></div>
+  <div id="soundHint" class="hint hidden">🔊 Нажмите на экран, чтобы включить звук</div>
+  <div id="pad" class="pad hidden" aria-hidden="true">
+    <div class="stick" id="tsL" data-stick="left"><div class="knob"></div><span class="cap">ходьба</span></div>
+    <div class="stick" id="tsR" data-stick="right"><div class="knob"></div><span class="cap">камера</span></div>
+    <div class="dpad">
+      <button data-btn="up">▲</button><button data-btn="left">◀</button>
+      <button data-btn="right">▶</button><button data-btn="down">▼</button>
+    </div>
+    <div class="face">
+      <button data-btn="triangle" class="tri">△</button><button data-btn="square" class="sq">□</button>
+      <button data-btn="circle" class="ci">◯</button><button data-btn="cross" class="cr">✕</button>
+    </div>
+    <div class="shoulders left"><button data-btn="l2">L2</button><button data-btn="l1">L1</button></div>
+    <div class="shoulders right"><button data-btn="r2">R2</button><button data-btn="r1">R1</button></div>
+    <div class="mid">
+      <button data-btn="share">Create</button><button data-btn="ps">PS</button><button data-btn="options">Options</button>
+    </div>
+    <div class="sticks-click"><button data-btn="l3">L3</button><button data-btn="touchpad">Тач</button><button data-btn="r3">R3</button></div>
+  </div>
+</main>
+
+<div id="help" class="sheet hidden" role="dialog" aria-label="Как управлять">
+  <div class="sheet-head"><h2>Как управлять</h2><button data-close>Понятно</button></div>
+  <div class="help">
+    <section>
+      <h3>📱 С телефона</h3>
+      <p>Поверните телефон горизонтально и нажмите ⛶, так удобнее. Экранный геймпад повторяет DualSense:</p>
+      <ul>
+        <li><b>Левый круг</b> (снизу слева) — левый стик: ходьба, езда.</li>
+        <li><b>Правый круг</b> — правый стик: камера, осмотреться.</li>
+        <li><b>✕</b> — подтвердить / прыжок, <b>◯</b> — назад / отмена, <b>□ △</b> — действия, зависят от игры.</li>
+        <li><b>L2</b> — прицел / тормоз, <b>R2</b> — выстрел / газ, <b>L1 R1</b> — дополнительные действия.</li>
+        <li><b>Options</b> — меню паузы в игре, <b>PS</b> — меню консоли, <b>▲▼◀▶</b> — крестовина.</li>
+      </ul>
+      <p class="muted">В меню консоли: крестовина или левый стик выбирают, ✕ подтверждает, ◯ возвращает назад.</p>
+    </section>
+    <section>
+      <h3>⌨ С компьютера</h3>
+      <ul>
+        <li><b>W A S D</b> — левый стик (ходьба), <b>I J K L</b> — камера, <b>стрелки</b> — крестовина.</li>
+        <li><b>Пробел</b> — ✕, <b>C</b> или <b>Backspace</b> — ◯, <b>R</b> — □, <b>F</b> — △.</li>
+        <li><b>Q / E</b> — L1 / R1, <b>Shift</b> — L2, <b>X</b> — R2, <b>O</b> — Options, <b>H</b> — PS.</li>
+        <li><b>🖱 Мышь</b>: включите кнопку и кликните по видео. Мышь управляет камерой, ЛКМ — R2, ПКМ — L2, Esc отпускает мышь.</li>
+      </ul>
+      <p class="muted">Все клавиши меняются в «⌨ Раскладка».</p>
+    </section>
+    <section>
+      <h3>🎮 Геймпад</h3>
+      <p>Подключите DualSense, DualShock 4 или Xbox-геймпад к телефону или компьютеру (USB или Bluetooth) и нажмите на нём любую кнопку.</p>
+    </section>
+    <section>
+      <h3>🙋 Кто управляет</h3>
+      <p>Смотреть могут все, а управляет один игрок. Если никто не играет, управление дают сразу при входе. Иначе вы встаёте в
+        очередь: вверху будет видно, какой вы по счёту. Когда игрок закончит, уйдёт или долго ничего не будет нажимать,
+        управление перейдёт следующему. Наигрались — нажмите «🏁 Закончить игру».</p>
+    </section>
+    <section>
+      <h3>● Запись</h3>
+      <p>Трансляции записываются на видео на компьютере владельца консоли, а входы на сайт и нажатия кнопок попадают в журнал.
+        Когда идёт запись, вверху горит «● Запись».</p>
+    </section>
+    <section>
+      <h3>🐢 Если лагает</h3>
+      <p>⚙ → «Качество»: выберите «Среднее» или «Низкое». На мобильном интернете обычно хватает «Низкого».
+        Если связь не тянет, сайт подскажет снизить качество (автоснижение можно включить в ⚙).</p>
+    </section>
+  </div>
+</div>
+
+<div id="keys" class="sheet hidden" role="dialog" aria-label="Раскладка клавиатуры">
+  <div class="sheet-head">
+    <h2>Раскладка клавиатуры</h2>
+    <div><button id="kReset">Сбросить</button> <button data-close>Закрыть</button></div>
+  </div>
+  <div class="seg2" id="kPresets"><button data-p="standard">Стандарт</button><button data-p="gta6">🚗 GTA 6</button></div>
+  <div class="seg2 hidden" id="kModes"><button data-m="foot">🚶 Пешком</button><button data-m="car">🚗 В машине</button></div>
+  <div id="kGtaNote" class="note hidden">
+    <b>GTA 6:</b> раскладка как в GTA V на ПК. <b>Ё</b> (или <b>`</b>) переключает режим «пешком» и «в машине»:
+    в машине W — газ (R2), S — тормоз (L2), A/D — руль, Пробел — ручник, E — клаксон.
+    Пешком: Shift — бег, <b>C — присесть</b>, Пробел — прыжок, F — сесть в машину, Tab — оружие, Q — укрытие.
+    Мышь (кнопка «🖱 Мышь»): камера, ЛКМ — стрелять, ПКМ — целиться.
+    <br><span class="muted">Ctrl не используется: в браузере Ctrl+W закрывает вкладку, и Firefox не даёт сайту это запретить.
+      Esc тоже занят браузером, поэтому пауза на P.</span>
+  </div>
+  <p class="muted">Нажмите «+», затем клавишу, чтобы добавить. Нажмите на клавишу, чтобы убрать её. Работает с любой раскладкой (рус/англ).
+    Правки запоминаются отдельно для каждого пресета и режима; «Сбросить» вернёт исходные.</p>
+  <div id="ktable" class="ktable"></div>
+  <h3>Мышь (кнопка «🖱 Мышь»)</h3>
+  <p class="muted">Клик по видео захватывает мышь: движение — правый стик (камера), ЛКМ — R2, ПКМ — L2. Esc — отпустить мышь.</p>
+  <label class="row">Чувствительность мыши <input id="mSens" type="range" min="0.2" max="4" step="0.1"></label>
+</div>
+
+<div id="settings" class="sheet small hidden" role="dialog" aria-label="Настройки">
+  <div class="sheet-head"><h2>Настройки</h2><button data-close>Закрыть</button></div>
+  <h3>Качество видео</h3>
+  <div class="seg" id="quality">
+    <button data-q="high"><b>Высокое</b><span>720p · 60 к/с · 10 Мбит/с</span></button>
+    <button data-q="medium"><b>Среднее</b><span>720p · 60 к/с · 4 Мбит/с</span></button>
+    <button data-q="low"><b>Низкое</b><span>540p · 60 к/с · 2 Мбит/с</span></button>
+    <button data-q="min"><b>Минимум</b><span>360p · 30 к/с · 2 Мбит/с</span></button>
+  </div>
+  <label class="row"><input id="autoQ" type="checkbox"> Снижать качество автоматически, если интернет не тянет (каждое переключение — 10–20 с без картинки)</label>
+  <p class="muted">Качество общее для всех, кто смотрит. Переключение занимает 10–20 секунд: консоль переподключается.</p>
+  <h3>Доставка видео</h3>
+  <div class="seg" id="mediaVia">
+    <button data-via="auto"><b>WebRTC (UDP)</b><span>Лучше для мобильного интернета и VPN: потеря пакета не останавливает картинку. Если не подключится — сам перейдёт на запасной</span></button>
+    <button data-via="ws"><b>WebSocket (TCP)</b><span>Запасной: работает везде, но на плохой связи картинка может замирать на секунды</span></button>
+  </div>
+  <p id="viaInfo" class="muted"></p>
+  <h3>Консоль</h3>
+  <div class="grid2">
+    <button id="pWake">Включить из режима покоя</button>
+    <button id="pStandby">Режим покоя</button>
+    <button id="pKey">Перезапустить картинку</button>
+    <button id="pLogout">Выйти с сайта</button>
+  </div>
+</div>
+
+<div id="admin" class="sheet wide hidden" role="dialog" aria-label="Админка">
+  <div class="sheet-head"><h2>👑 Админка</h2><button data-close>Закрыть</button></div>
+  <div class="adm-settings">
+    <label>Вход на сайт
+      <select id="aEntry"><option value="open">по паролю — сразу смотрят</option><option value="approval">по паролю + моё одобрение</option></select>
+    </label>
+    <label>Кто управляет
+      <select id="aControl"><option value="granted">один игрок (по очереди / по моему выбору)</option><option value="all">все, кто вошёл</option></select>
+    </label>
+    <label>Очередь на игру
+      <select id="aQueue"><option value="auto">автоматически — следующий получает управление сам</option><option value="manual">вручную — даю поиграть только я</option></select>
+    </label>
+    <label>Снимать управление за бездействие
+      <select id="aIdle"><option value="0">никогда</option><option value="3">через 3 мин без нажатий</option><option value="5">через 5 мин без нажатий</option><option value="10">через 10 мин без нажатий</option><option value="20">через 20 мин без нажатий</option></select>
+    </label>
+    <label>Вошедшим сразу давать управление
+      <select id="aAutoplay"><option value="true">да — если никто не играет, сразу играет; иначе в очередь</option><option value="false">нет — только по кнопке «Хочу поиграть»</option></select>
+    </label>
+    <label>Записывать видео
+      <select id="aRecord"><option value="true">да — каждая трансляция пишется на комп</option><option value="false">нет</option></select>
+    </label>
+  </div>
+  <p id="aRecInfo" class="muted"></p>
+  <h3>Хотят войти <span id="aWaitN" class="muted"></span></h3>
+  <div id="aWaiting" class="people"></div>
+  <h3>Очередь на игру <span id="aReqN" class="muted"></span></h3>
+  <div id="aRequests" class="people"></div>
+  <h3>На сайте <span id="aOnlineN" class="muted"></span></h3>
+  <div id="aOnline" class="people"></div>
+  <div id="aBansWrap" class="hidden"><h3>Баны</h3><div id="aBans" class="people"></div></div>
+  <h3>Журнал</h3>
+  <div id="aLog" class="log"></div>
+  <h3>Все, кто заходил <span id="aUsersN" class="muted"></span></h3>
+  <div id="aUsers" class="people"></div>
+  <p class="muted small">Страна и провайдер по IP — офлайн-база <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a> (CC BY 4.0).
+    Для VPN показывается страна VPN-сервера.</p>
+</div>
+
+<script src="static/app.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily PS5 Remote certificate check
+[Timer]
+OnCalendar=*-*-* 03,15:17
+Persistent=true
+[Install]
+WantedBy=timers.target

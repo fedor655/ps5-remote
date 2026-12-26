@@ -1,0 +1,30 @@
+.venv/
+.venv-relay/
+__pycache__/
+*.pyc
+
+# secrets — never commit
+agent/console.json
+agent/config.json
+server/config.json
+server/config.server.json
+tools/token.json
+tools/control.json
+ПАРОЛЬ_ОТ_САЙТА.txt
+
+# runtime state / logs
+server/sessions.json
+server/settings.json
+server/events.jsonl*
+server/relay.log
+server/relay.err
+agent/agent.log
+agent/agent.out
+agent/agent.err
+agent/sample.h264
+agent/frame.png
+tools/*.jpg
+*.jpg
+server/users.json
+server/geo/
+server/relay.err

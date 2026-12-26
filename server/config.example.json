@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "port": 8770,
+  "password_salt": "<base64 16 random bytes>",
+  "password_hash": "<base64 PBKDF2-SHA256(password, salt, 200000)>",
+  "admin_password_salt": "<base64>",
+  "admin_password_hash": "<base64>",
+  "agent_token": "<random, same as agent/config.json token>",
+  "api_token": "<random, same as tools/token.json api_token>",
+  "stop_grace_sec": 90
+}

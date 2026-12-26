@@ -1,0 +1,13 @@
+[Unit]
+Description=PS5 Remote relay
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/ps5-remote
+ExecStart=/opt/ps5-remote/venv/bin/python -u relay.py
+Restart=always
+RestartSec=3
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
