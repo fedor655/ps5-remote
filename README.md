@@ -1,5 +1,7 @@
 # PS5 Remote
 
+> Unfortunately, this page is not available in English yet. You can translate it yourself, for example with your browser's built-in translator.
+
 > **Предисловие.** Скорее всего, здесь много ошибок: проект сделан на очень скорую руку. Но при этом всё, что есть в репозитории, работает.
 
 Играть на PS5 из браузера откуда угодно: с компьютера, с телефона, с геймпадом или с клавиатуры.
